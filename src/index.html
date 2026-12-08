@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Lighting</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="phone">
+
+    <section class="screen active" id="login">
+      <div class="login">
+        <div class="face">⌜◕‿◕⌟</div>
+
+        <label for="username">Gebruikersnaam</label>
+        <input id="username" type="text" placeholder="Naam">
+
+        <label for="password">Wachtwoord</label>
+        <input id="password" type="password" placeholder="••••">
+
+        <p>
+          <button class="outline" id="signin">Inloggen</button>
+        </p>
+      </div>
+    </section>
+
+    <section class="screen" id="overview">
+      <header class="header">
+        <b>Overzicht</b>
+        <button class="icon" data-page="settings">⚙</button>
+      </header>
+
+      <div class="card">
+        <div class="chart">
+          <h3>Energieverbruik per kamer</h3>
+          <small>Vandaag (kWh)</small>
+
+          <div class="bars">
+            <i class="bar" style="height:14px"></i>
+            <i class="bar" style="height:9px"></i>
+            <i class="bar" style="height:11px"></i>
+            <i class="bar" style="height:22px"></i>
+            <i class="bar" style="height:32px"></i>
+            <i class="bar" style="height:26px"></i>
+            <i class="bar" style="height:20px"></i>
+            <i class="bar" style="height:35px"></i>
+            <i class="bar" style="height:60px"></i>
+            <i class="bar" style="height:50px"></i>
+          </div>
+
+          <small>Keuken · Badkamer · Slaapkamer · Gang</small>
+        </div>
+
+        <div class="stats">
+          <button class="stat stat-button" data-page="lights">
+            <div class="bulb">💡</div>
+            <hr>
+            <small><span id="active-count">0</span> actieve lampen</small>
+          </button>
+
+          <div class="stat">
+            <small>🌡 °C</small>
+            <br>
+            <b>21</b>
+            <hr>
+            <small>Temperatuur</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="lights">
+      <header class="header">
+        <b>Smart Light</b>
+        <button class="icon" data-page="settings">⚙</button>
+      </header>
+
+      <div class="card">
+        <div class="toolbar">
+          <span class="bulb">💡</span>
+          <button class="outline" id="add">＋ Lamp toevoegen</button>
+          <button class="outline" id="off">Alles uit</button>
+        </div>
+
+        <div class="rooms" id="rooms"></div>
+
+        <hr>
+
+        <div class="selected" id="selected">Selecteer een lamp</div>
+
+        <div class="range">
+          ●
+          <input id="brightness" type="range" min="0" max="100" value="100" disabled>
+          ●
+        </div>
+
+        <hr>
+
+        <div class="timer">◷ 11:00 – 16:00</div>
+
+        <div class="bottom">
+          <button class="outline" id="timer">＋ Timer toevoegen</button>
+        </div>
+      </div>
+
+      <p class="message" id="msg"></p>
+    </section>
+
+    <section class="screen" id="timers">
+      <header class="header">
+        <b>Timers</b>
+        <button class="icon" data-page="settings">⚙</button>
+      </header>
+
+      <div class="card">
+        <h2 class="tab-title">Geplande timers</h2>
+
+        <div class="timer-item">
+          <span>💡 Keuken</span>
+          <strong>11:00 – 16:00</strong>
+        </div>
+
+        <div class="timer-item">
+          <span>💡 Gang</span>
+          <strong>18:00 – 23:00</strong>
+        </div>
+
+        <button class="outline full-button" id="add-timer">
+          ＋ Timer toevoegen
+        </button>
+
+        <p class="tab-note" id="timer-message">
+          Timers kunnen later aan de database worden gekoppeld.
+        </p>
+      </div>
+    </section>
+
+    <section class="screen" id="settings">
+      <header class="header">
+        <button class="icon" data-page="overview">‹</button>
+        <b>Instellingen</b>
+        <span></span>
+      </header>
+
+      <div class="card">
+        <div class="title"><span>⚙</span> Settings</div>
+
+        <label class="label">Temperatuur</label>
+        <div class="choices">
+          <button class="choice active">°C</button>
+          <button class="choice">°F</button>
+        </div>
+
+        <label class="label">Munteenheid</label>
+        <div class="choices">
+          <button class="choice">$</button>
+          <button class="choice active">€</button>
+          <button class="choice">₹</button>
+          <button class="choice">¥</button>
+        </div>
+
+        <hr>
+
+        <div class="switchrow">
+          Notifications
+          <button class="switch"><i></i></button>
+        </div>
+
+        <label class="label" for="api-url">API-adres</label>
+        <input
+          class="api-url"
+          id="api-url"
+          type="url"
+          placeholder="http://localhost:8080/api"
+        >
+
+        <button class="outline full-button" id="save-api">
+          API-adres opslaan
+        </button>
+
+        <p class="tab-note" id="api-message">
+          Hier komt later het adres van de backend die met MySQL verbindt.
+        </p>
+      </div>
+    </section>
+
+    <nav class="nav">
+      <button data-page="overview">Overzicht</button>
+      <button data-page="lights">Lampen</button>
+      <button data-page="timers">Timers</button>
+      <button data-page="settings">Instellingen</button>
+      <button id="logout">Uitloggen</button>
+    </nav>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
